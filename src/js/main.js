@@ -443,4 +443,80 @@
       if (e.target === testLightbox) testLightbox.close();
     });
   }
+
+  var machineryLightbox = document.getElementById("machinery-lightbox");
+  if (machineryLightbox) {
+    var machineryImage = machineryLightbox.querySelector("[data-lightbox-image]");
+    var machineryTitle = machineryLightbox.querySelector("[data-lightbox-title]");
+    document.querySelectorAll("[data-machinery-zoom]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        machineryImage.src = btn.dataset.zoomSrc || "";
+        machineryImage.alt = btn.dataset.zoomTitle || "";
+        machineryTitle.textContent = btn.dataset.zoomTitle || "";
+        if (typeof machineryLightbox.showModal === "function") machineryLightbox.showModal();
+      });
+    });
+    machineryLightbox.querySelectorAll("[data-lightbox-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        machineryLightbox.close();
+      });
+    });
+    machineryLightbox.addEventListener("click", function (e) {
+      if (e.target === machineryLightbox) machineryLightbox.close();
+    });
+  }
+
+  var homeGalleryLightbox = document.getElementById("home-gallery-lightbox");
+  if (homeGalleryLightbox) {
+    var homeGalleryImage = homeGalleryLightbox.querySelector("[data-lightbox-image]");
+    document.querySelectorAll("[data-home-gallery-zoom]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        homeGalleryImage.src = btn.dataset.zoomSrc || "";
+        homeGalleryImage.alt = btn.dataset.zoomTitle || "";
+        if (typeof homeGalleryLightbox.showModal === "function") homeGalleryLightbox.showModal();
+      });
+    });
+    homeGalleryLightbox.querySelectorAll("[data-lightbox-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        homeGalleryLightbox.close();
+      });
+    });
+    homeGalleryLightbox.addEventListener("click", function (e) {
+      if (e.target === homeGalleryLightbox) homeGalleryLightbox.close();
+    });
+  }
+
+  var aboutGallery = document.querySelector("[data-about-gallery]");
+  if (aboutGallery) {
+    var aboutSlides = Array.prototype.slice.call(aboutGallery.querySelectorAll("[data-about-gallery-slide]"));
+    var aboutSlideIndex = aboutSlides.findIndex(function (s) {
+      return s.classList.contains("is-active");
+    });
+    if (aboutSlideIndex < 0) aboutSlideIndex = 0;
+
+    var showAboutSlide = function (i) {
+      aboutSlideIndex = (i + aboutSlides.length) % aboutSlides.length;
+      aboutSlides.forEach(function (s, idx) {
+        s.classList.toggle("is-active", idx === aboutSlideIndex);
+      });
+    };
+
+    var prevBtn = aboutGallery.querySelector("[data-about-gallery-prev]");
+    var nextBtn = aboutGallery.querySelector("[data-about-gallery-next]");
+    if (prevBtn) prevBtn.addEventListener("click", function () { showAboutSlide(aboutSlideIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showAboutSlide(aboutSlideIndex + 1); });
+
+    var touchStartX = null;
+    aboutGallery.addEventListener("touchstart", function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    aboutGallery.addEventListener("touchend", function (e) {
+      if (touchStartX === null) return;
+      var deltaX = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(deltaX) < 40) return;
+      if (deltaX < 0) showAboutSlide(aboutSlideIndex + 1);
+      else showAboutSlide(aboutSlideIndex - 1);
+    }, { passive: true });
+  }
 })();

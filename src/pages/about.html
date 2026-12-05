@@ -48,8 +48,16 @@
         <h1 class="hero__title" style="max-width:14ch">Manufacturing power cables and conductors since our works opened in Chamrail.</h1>
         <p class="hero__lede">{{data.company.about.summary}}</p>
       </div>
-      <div class="hero__media">
-        <img src="/images/factory/hero.webp" alt="JB Powercon factory exterior, Chamrail, Howrah" width="1050" height="595" fetchpriority="high" />
+      <div class="hero__media hero__media--about" data-about-gallery>
+        <img class="is-active" data-about-gallery-slide src="/images/factory/team-group-2.webp" alt="JB Powercon team at the works" width="1600" height="1067" fetchpriority="high" />
+        <img data-about-gallery-slide src="/images/factory/plant-interior.webp" alt="JB Powercon plant interior, Chamrail, Howrah" width="1600" height="1069" loading="lazy" />
+        <img data-about-gallery-slide src="/images/factory/plant-area.webp" alt="JB Powercon plant area, Chamrail, Howrah" width="1600" height="1069" loading="lazy" />
+        <button type="button" class="lightbox__nav lightbox__nav--prev" data-about-gallery-prev aria-label="Previous photo">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+        <button type="button" class="lightbox__nav lightbox__nav--next" data-about-gallery-next aria-label="Next photo">
+          <span aria-hidden="true">&#8250;</span>
+        </button>
       </div>
     </div>
   </div>

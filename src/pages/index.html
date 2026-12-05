@@ -90,7 +90,13 @@
         <a class="btn btn--ink" style="margin-top:var(--space-3)" href="/about/">About JB Powercon</a>
       </div>
       <div class="reveal col-6">
-        <img src="/images/factory/floor.webp" alt="Production floor at JB Powercon" width="1085" height="600" loading="lazy" style="border-radius:var(--radius-lg)" />
+        <div class="home-gallery">
+          {{#each data.factory-gallery.items}}
+          <button type="button" class="home-gallery__item" data-home-gallery-zoom data-zoom-src="{{image}}" data-zoom-title="{{alt}}">
+            <img src="{{image}}" alt="{{alt}}" loading="lazy" />
+          </button>
+          {{/each}}
+        </div>
       </div>
     </div>
   </div>
@@ -143,6 +149,16 @@
 </section>
 
 </main>
+
+<dialog id="home-gallery-lightbox" class="lightbox" aria-label="Factory photo viewer">
+  <button type="button" class="lightbox__close" data-lightbox-close>
+    <span class="visually-hidden">Close</span>
+    <span aria-hidden="true">&times;</span>
+  </button>
+  <div class="lightbox__frame">
+    <img data-lightbox-image src="" alt="" oncontextmenu="return false" draggable="false" />
+  </div>
+</dialog>
 
 {{> partials/footer.html}}
 
