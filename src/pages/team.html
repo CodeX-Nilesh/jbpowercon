@@ -55,7 +55,7 @@
     <div class="grid-12">
       {{#each data.team.leadership}}
       <div class="card reveal col-6">
-        <img src="{{photo}}" alt="{{name}}, {{title}}" width="800" height="600" loading="lazy" style="border-radius:var(--radius);margin-bottom:var(--space-3)" />
+        <img src="{{photo}}" alt="{{name}}, {{title}}" width="{{photoWidth}}" height="{{photoHeight}}" loading="lazy" style="border-radius:var(--radius);margin-bottom:var(--space-3);width:100%;height:auto" />
         <h3 style="font-size:1.25rem">{{name}}</h3>
         <p style="color:var(--muted);font-weight:600">{{title}}</p>
         <p style="margin-top:var(--space-2);color:var(--muted);font-size:0.9375rem">{{bio}}</p>

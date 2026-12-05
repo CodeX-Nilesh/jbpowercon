@@ -4,13 +4,17 @@
       "name": "Mr. Adesh Jain",
       "title": "Director (Production & Purchase)",
       "bio": "With over three decades of experience in the industrial and trading sectors, Mr. Adesh Jain began his professional journey at the age of 18, before completing his graduation from Kolkata University. Rising through the ranks, he progressed from a regular staff role to Director of his own company, gaining in-depth operational and strategic expertise. After retiring from that role at 45, he turned to entrepreneurship, trading ferrous and non-ferrous metals for over five years — hands-on experience in procurement, logistics and market dynamics that laid the foundation for what followed. He has managed complete iron and steel factory setups from land acquisition through to day-to-day operations, and now brings that experience to cable and conductor manufacturing, serving India's growing infrastructure and energy sectors.",
-      "photo": "/images/team/adesh-jain.svg"
+      "photo": "/images/team/adesh-jain.webp",
+      "photoWidth": 1190,
+      "photoHeight": 1370
     },
     {
       "name": "Mr. Sumeet Kr Bansal",
       "title": "Director (Finance & Banking)",
       "bio": "With over 25 years of entrepreneurial experience, Mr. Sumeet Kr Bansal built a strong foundation in trading before moving into manufacturing. After graduating in 1996, he joined his family business, developing a deep understanding of sales, procurement and human resource management. His career has been marked by resilience, adaptability and a hands-on approach to leadership — forging supplier relationships, managing teams and steering through market volatility. He now brings that trading expertise to a renewed focus on manufacturing, building a forward-looking, quality-driven enterprise.",
-      "photo": "/images/team/sumeet-bansal.svg"
+      "photo": "/images/team/sumeet-bansal.webp",
+      "photoWidth": 500,
+      "photoHeight": 500
     }
   ],
   "orgChart": {
@@ -19,13 +23,13 @@
         "name": "Mr. Adesh Jain",
         "title": "Director",
         "description": "Three decades in industrial and trading sectors, including running complete iron and steel factory setups, now applied to cable and conductor manufacturing.",
-        "image": "/images/team/org-avatar-placeholder.svg"
+        "image": "/images/team/adesh-jain.webp"
       },
       {
         "name": "Mr. Sumeet Kr Bansal",
         "title": "Director",
         "description": "25 years of entrepreneurial experience in trading and manufacturing, with a background in sales, procurement and human resource management.",
-        "image": "/images/team/org-avatar-placeholder.svg"
+        "image": "/images/team/sumeet-bansal.webp"
       }
     ],
     "ceo": {
@@ -38,7 +42,7 @@
       "title": "General Manager",
       "name": "Mr. Yash Jain",
       "description": "Oversees day-to-day plant operations, coordinating the production, quality, development, marketing and accounts functions on behalf of the CEO and Directors.",
-      "image": "/images/team/org-avatar-placeholder.svg"
+      "image": "/images/team/yash-jain.webp"
     },
     "children": [
       {

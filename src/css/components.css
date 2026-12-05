@@ -356,6 +356,14 @@ button.product-card:focus-visible {
   object-fit: contain;
 }
 
+/* Home hero only — the team photo is landscape (~3:2), not the 4:5
+   portrait every other hero image on the site is cropped to, so this
+   section alone uses its own matching aspect ratio instead of forcing
+   a crop. */
+.hero__media--home {
+  aspect-ratio: 3 / 2;
+}
+
 .zoom-trigger {
   display: block;
   width: 100%;
