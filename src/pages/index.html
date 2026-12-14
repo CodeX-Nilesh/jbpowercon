@@ -90,12 +90,18 @@
         <a class="btn btn--ink" style="margin-top:var(--space-3)" href="/about/">About JB Powercon</a>
       </div>
       <div class="reveal col-6">
-        <div class="home-gallery">
-          {{#each data.factory-gallery.items}}
-          <button type="button" class="home-gallery__item" data-home-gallery-zoom data-zoom-src="{{image}}" data-zoom-title="{{alt}}">
-            <img src="{{image}}" alt="{{alt}}" loading="lazy" />
+        <div class="photo-carousel" data-photo-carousel>
+          <img class="is-active" data-photo-carousel-slide src="/images/factory/finished-goods-1.webp" alt="Finished cable reels ready for dispatch at JB Powercon" width="1600" height="1067" loading="lazy" />
+          <img data-photo-carousel-slide src="/images/factory/finished-goods-2.webp" alt="Finished cable reels stacked at JB Powercon" width="1600" height="1069" loading="lazy" />
+          <img data-photo-carousel-slide src="/images/factory/finished-goods-area.webp" alt="Finished goods storage yard at JB Powercon" width="1600" height="1069" loading="lazy" />
+          <img data-photo-carousel-slide src="/images/factory/team-group-1.webp" alt="JB Powercon team at the works" width="1600" height="1147" loading="lazy" />
+          <img data-photo-carousel-slide src="/images/factory/team-group-3.webp" alt="JB Powercon team at the works" width="1600" height="1067" loading="lazy" />
+          <button type="button" class="lightbox__nav lightbox__nav--prev" data-photo-carousel-prev aria-label="Previous photo">
+            <span aria-hidden="true">&#8249;</span>
           </button>
-          {{/each}}
+          <button type="button" class="lightbox__nav lightbox__nav--next" data-photo-carousel-next aria-label="Next photo">
+            <span aria-hidden="true">&#8250;</span>
+          </button>
         </div>
       </div>
     </div>
@@ -149,16 +155,6 @@
 </section>
 
 </main>
-
-<dialog id="home-gallery-lightbox" class="lightbox" aria-label="Factory photo viewer">
-  <button type="button" class="lightbox__close" data-lightbox-close>
-    <span class="visually-hidden">Close</span>
-    <span aria-hidden="true">&times;</span>
-  </button>
-  <div class="lightbox__frame">
-    <img data-lightbox-image src="" alt="" oncontextmenu="return false" draggable="false" />
-  </div>
-</dialog>
 
 {{> partials/footer.html}}
 

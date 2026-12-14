@@ -364,28 +364,33 @@ button.product-card:focus-visible {
   aspect-ratio: 3 / 2;
 }
 
-/* About page only — same reasoning as --home above, plus this one is a
-   3-photo fade carousel: slides are stacked via position:absolute and
-   crossfaded by toggling .is-active, with prev/next nav reusing the
+/* Reusable fade carousel — used by the About page hero and the Home
+   "About the works" section. Slides are stacked via position:absolute
+   and crossfaded by toggling .is-active; prev/next nav reuses the
    lightbox's own nav-button styling. */
-.hero__media--about {
+.photo-carousel {
   aspect-ratio: 3 / 2;
   position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
-.hero__media--about img {
+.photo-carousel img {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
   transition: opacity 400ms var(--ease-out);
 }
 
-.hero__media--about img.is-active {
+.photo-carousel img.is-active {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__media--about img {
+  .photo-carousel img {
     transition: none;
   }
 }
@@ -1272,7 +1277,8 @@ dialog {
 .test-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
@@ -1298,40 +1304,6 @@ dialog {
   margin-top: var(--space-1);
   color: var(--muted);
   font-size: 0.875rem;
-}
-
-/* ---------- Home "About the works" factory photo gallery ---------- */
-
-.home-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-2);
-}
-
-.home-gallery__item {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius);
-  cursor: zoom-in;
-  position: relative;
-}
-
-.home-gallery__item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--duration-slow) var(--ease-out);
-}
-
-.home-gallery__item:hover img,
-.home-gallery__item:focus-visible img {
-  transform: scale(1.06);
-}
-
-.home-gallery__item:last-child:nth-child(odd) {
-  grid-column: span 2;
 }
 
 .lightbox {

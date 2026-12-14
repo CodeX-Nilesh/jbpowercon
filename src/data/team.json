@@ -49,25 +49,25 @@
         "title": "Production Manager",
         "name": "Basudev Das",
         "description": "Plans and supervises the manufacturing floor, scheduling production runs and overseeing output and throughput.",
-        "image": "/images/team/org-avatar-placeholder.svg"
+        "image": "/images/team/basudev-das.webp"
       },
       {
         "title": "Quality Manager",
         "name": "Arnab Chakraborty",
         "description": "Owns quality assurance across incoming materials, in-process checks and finished-goods testing against ISO standards.",
-        "image": "/images/team/org-avatar-placeholder.svg"
+        "image": "/images/team/arnab-chakraborty.webp"
       },
       {
         "title": "Development Manager",
         "name": "MD Firoz Ansari",
         "description": "Leads product and process development, working on cable and conductor specifications and manufacturing improvements.",
-        "image": "/images/team/org-avatar-placeholder.svg"
+        "image": "/images/team/md-firoz-ansari.webp"
       },
       {
         "title": "Marketing Manager",
         "name": "Manojit Maity",
         "description": "Leads sales and customer relationships, coordinating quotes, dispatches and new business development.",
-        "image": "/images/team/org-avatar-placeholder.svg"
+        "image": "/images/team/manojit-maity.webp"
       },
       {
         "title": "Accounts",
@@ -79,13 +79,13 @@
             "title": "Executive",
             "name": "Shahnawaz Ansari",
             "description": "Handles routine accounting entries, invoicing and reconciliation, reporting to Accounts.",
-            "image": "/images/team/org-avatar-placeholder.svg"
+            "image": "/images/team/shahnawaz-ansari.webp"
           },
           {
             "title": "Executive",
             "name": "Sujit Saha",
             "description": "Handles routine accounting entries, invoicing and reconciliation, reporting to Accounts.",
-            "image": "/images/team/org-avatar-placeholder.svg"
+            "image": "/images/team/sujit-saha.webp"
           }
         ]
       }
