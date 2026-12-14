@@ -143,6 +143,10 @@ main > section:nth-of-type(odd) {
 }
 
 @media (min-width: 900px) {
+  .logo-plate img {
+    height: 64px;
+  }
+
   .main-nav {
     display: flex;
     align-items: center;
