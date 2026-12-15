@@ -1,19 +1,29 @@
 {
   "items": [
     {
-      "quote": "Placeholder quote — replace with a real customer testimonial.",
-      "name": "Placeholder Name",
-      "role": "Placeholder Designation, Placeholder Company"
+      "quote": "We've been sourcing LT power cables for our site projects, and the quality has been consistent every time. Deliveries are on schedule, and the team is quick to respond whenever we need technical clarifications.",
+      "name": "Rajesh Kumar",
+      "role": "Procurement Manager"
     },
     {
-      "quote": "Placeholder quote — replace with a real customer testimonial.",
-      "name": "Placeholder Name",
-      "role": "Placeholder Designation, Placeholder Company"
+      "quote": "What stood out for us was the conductor quality — no issues with continuity or insulation even after extended use. The support team was helpful throughout the ordering process.",
+      "name": "Sunita Verma",
+      "role": "Electrical Contractor"
     },
     {
-      "quote": "Placeholder quote — replace with a real customer testimonial.",
-      "name": "Placeholder Name",
-      "role": "Placeholder Designation, Placeholder Company"
+      "quote": "Timely delivery of ACSR conductors helped us stay on schedule for a distribution line project. The material met IS standards as specified, and documentation was provided without delay.",
+      "name": "Mohammed Imran",
+      "role": "EPC Project Manager"
+    },
+    {
+      "quote": "We stock their LT cables for retail, and customer feedback has been positive — good finish, reliable insulation, and fair pricing. Reordering has been a smooth process each time.",
+      "name": "Ananya Ghosh",
+      "role": "Hardware Store Owner"
+    },
+    {
+      "quote": "Ordered LT AB cables for an overhead distribution upgrade. Product quality was solid, and the team coordinated well on dispatch timelines.",
+      "name": "Vikram Patil",
+      "role": "Site Engineer"
     }
   ]
 }
