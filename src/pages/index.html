@@ -113,30 +113,25 @@
     <div class="section-head">
       <h2 class="reveal"><span class="section-number">04</span>What customers say</h2>
     </div>
-    <div class="marquee reveal" data-marquee>
-      <div class="marquee__track" data-marquee-track>
-        {{#each data.testimonials.items}}
-        <article class="marquee__item">
-          <div class="card testimonial-card">
-            <p class="testimonial-card__quote">&ldquo;{{quote}}&rdquo;</p>
-            <p class="testimonial-card__name">{{name}}</p>
-            <p class="testimonial-card__role">{{role}}</p>
-          </div>
-        </article>
-        {{/each}}
-        {{#each data.testimonials.items}}
-        <article class="marquee__item" aria-hidden="true">
-          <div class="card testimonial-card">
-            <p class="testimonial-card__quote">&ldquo;{{quote}}&rdquo;</p>
-            <p class="testimonial-card__name">{{name}}</p>
-            <p class="testimonial-card__role">{{role}}</p>
-          </div>
-        </article>
-        {{/each}}
+    <div class="review-carousel reveal" data-review-carousel>
+      <div class="review-carousel__viewport">
+        <div class="review-carousel__track" data-review-track>
+          {{#each data.testimonials.items}}
+          <article class="review-carousel__slide">
+            <div class="card testimonial-card">
+              <p class="testimonial-card__quote">&ldquo;{{quote}}&rdquo;</p>
+              <p class="testimonial-card__name">{{name}}</p>
+              <p class="testimonial-card__role">{{role}}</p>
+            </div>
+          </article>
+          {{/each}}
+        </div>
       </div>
-      <button type="button" class="marquee__toggle" data-marquee-toggle aria-pressed="false">
-        <span class="marquee__toggle-pause">Pause</span>
-        <span class="marquee__toggle-play">Play</span>
+      <button type="button" class="review-carousel__nav review-carousel__nav--prev" data-review-prev aria-label="Previous review">
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+      <button type="button" class="review-carousel__nav review-carousel__nav--next" data-review-next aria-label="Next review">
+        <span aria-hidden="true">&#8250;</span>
       </button>
     </div>
   </div>
