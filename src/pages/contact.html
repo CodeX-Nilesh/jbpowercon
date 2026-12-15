@@ -60,14 +60,25 @@
             <p class="field__error">Please enter your name.</p>
           </div>
           <div class="field">
-            <label for="f-phone">Phone number</label>
+            <label for="f-phone">Contact number</label>
             <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" required />
             <p class="field__hint">We'll call or WhatsApp you back on this number.</p>
             <p class="field__error">Please enter a valid phone number.</p>
           </div>
           <div class="field">
+            <label for="f-category">Category</label>
+            <select id="f-category" name="category" data-category-select required>
+              <option value="">Choose a category</option>
+              <option value="Buyer">Buyer</option>
+              <option value="Supplier">Supplier</option>
+              <option value="Recruitment">Recruitment</option>
+            </select>
+            <p class="field__error">Please choose a category.</p>
+          </div>
+
+          <div class="field" data-category-field="Buyer" hidden>
             <label for="f-product">Product</label>
-            <select id="f-product" name="product" required>
+            <select id="f-product" name="product">
               <option value="">Choose a product</option>
               {{#each data.products.items}}
               <option value="{{shortName}}">{{shortName}}</option>
@@ -76,15 +87,24 @@
             </select>
             <p class="field__error">Please choose a product.</p>
           </div>
-          <div class="field">
+          <div class="field" data-category-field="Buyer" hidden>
             <label for="f-quantity">Approximate quantity</label>
-            <input id="f-quantity" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 2 km, 500 kg, 100 units" required />
+            <input id="f-quantity" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 2 km, 500 kg, 100 units" />
             <p class="field__error">Please enter an approximate quantity.</p>
           </div>
-          <div class="field">
-            <label for="f-message">Anything else we should know?</label>
-            <textarea id="f-message" name="message" placeholder="Size/spec, delivery location, timeline…"></textarea>
+
+          <div class="field" data-category-field="Supplier" hidden>
+            <label for="f-supplier-description">Describe Your Product</label>
+            <textarea id="f-supplier-description" name="supplierDescription" placeholder="Tell us about the product you'd like to supply…"></textarea>
+            <p class="field__error">Please describe your product.</p>
           </div>
+
+          <div class="field" data-category-field="Recruitment" hidden>
+            <label for="f-qualification">Describe Your Qualification</label>
+            <textarea id="f-qualification" name="qualification" placeholder="Tell us about your qualifications, experience or relevant work…"></textarea>
+            <p class="field__error">Please describe your qualifications.</p>
+          </div>
+
           <button type="submit" class="btn btn--primary">Send via WhatsApp</button>
           <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </form>

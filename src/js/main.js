@@ -299,24 +299,46 @@
 
   var waForm = document.getElementById("whatsapp-form");
   if (waForm) {
+    var categorySelect = waForm.querySelector("[data-category-select]");
+    var categoryFieldGroups = Array.prototype.slice.call(waForm.querySelectorAll("[data-category-field]"));
+
+    var clearField = function (field) {
+      if (field.tagName === "SELECT") field.selectedIndex = 0;
+      else field.value = "";
+    };
+
+    var applyCategory = function (category) {
+      categoryFieldGroups.forEach(function (group) {
+        var matches = group.dataset.categoryField === category;
+        group.hidden = !matches;
+        group.classList.remove("has-error");
+        var field = group.querySelector("input, select, textarea");
+        if (!field) return;
+        if (matches) {
+          field.required = true;
+        } else {
+          field.required = false;
+          clearField(field);
+        }
+      });
+    };
+
+    applyCategory(categorySelect.value);
+    categorySelect.addEventListener("change", function () {
+      applyCategory(categorySelect.value);
+    });
+
     waForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = waForm.querySelector("#f-name");
       var phone = waForm.querySelector("#f-phone");
-      var product = waForm.querySelector("#f-product");
-      var quantity = waForm.querySelector("#f-quantity");
-      var message = waForm.querySelector("#f-message");
+      var category = categorySelect.value.trim();
       var recipient = waForm.dataset.recipient;
       var status = waForm.querySelector("[data-form-status]");
       var hasError = false;
 
-      [
-        [name, "name"],
-        [phone, "phone"],
-        [product, "product"],
-        [quantity, "quantity"],
-      ].forEach(function (pair) {
-        var field = pair[0];
+      var requiredFields = Array.prototype.slice.call(waForm.querySelectorAll("[required]"));
+      requiredFields.forEach(function (field) {
         var wrap = field.closest(".field");
         var valid = field.value.trim().length > 0 && field.checkValidity();
         wrap.classList.toggle("has-error", !valid);
@@ -327,23 +349,27 @@
       status.textContent = "";
 
       if (hasError) {
-        if (!status.textContent) {
-          status.textContent = "Please fix the highlighted fields.";
-          status.dataset.state = "error";
-        }
+        status.textContent = "Please fix the highlighted fields.";
+        status.dataset.state = "error";
         return;
       }
 
-      var text =
-        "Enquiry from website\nName: " +
-        name.value.trim() +
-        "\nPhone: " +
-        phone.value.trim() +
-        "\nProduct: " +
-        product.value.trim() +
-        "\nQuantity: " +
-        quantity.value.trim() +
-        (message.value.trim() ? "\nMessage: " + message.value.trim() : "");
+      var lines = ["Enquiry from website", "Name: " + name.value.trim(), "Phone: " + phone.value.trim(), "Category: " + category];
+
+      if (category === "Buyer") {
+        var product = waForm.querySelector("#f-product");
+        var quantity = waForm.querySelector("#f-quantity");
+        lines.push("Product: " + product.value.trim());
+        lines.push("Quantity: " + quantity.value.trim());
+      } else if (category === "Supplier") {
+        var supplierDescription = waForm.querySelector("#f-supplier-description");
+        lines.push("Product description: " + supplierDescription.value.trim());
+      } else if (category === "Recruitment") {
+        var qualification = waForm.querySelector("#f-qualification");
+        lines.push("Qualification: " + qualification.value.trim());
+      }
+
+      var text = lines.join("\n");
       var url = "https://wa.me/" + recipient + "?text=" + encodeURIComponent(text);
       status.textContent = "Opening WhatsApp…";
       status.dataset.state = "success";
