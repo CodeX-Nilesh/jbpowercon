@@ -170,7 +170,14 @@ const MAIN_CSS_LINK = '<link rel="stylesheet" href="/css/main.css" />';
 const CHARSET_META = '<meta charset="utf-8" />';
 const JS_CLASS_SCRIPT = '<script>document.documentElement.classList.add("js")</script>';
 
-const pageFiles = walk(PAGES).filter((f) => extname(f) === '.html');
+// Pages temporarily excluded from the build output (not deleted - the
+// source file, data and nav links all stay in place). To restore a page,
+// remove its entry here. Currently hidden: Portfolio.
+const HIDDEN_PAGES = ['portfolio.html'];
+
+const pageFiles = walk(PAGES)
+  .filter((f) => extname(f) === '.html')
+  .filter((f) => !HIDDEN_PAGES.includes(relative(PAGES, f)));
 const builtPages = [];
 
 for (const file of pageFiles) {
