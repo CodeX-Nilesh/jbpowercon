@@ -1218,6 +1218,10 @@ dialog {
   height: 100%;
   object-fit: cover;
   transition: transform var(--duration-slow) var(--ease-out);
+
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .credential-card:hover .credential-card__media img,
@@ -1304,6 +1308,49 @@ dialog {
   margin-top: var(--space-1);
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+/* ---------- Credentials page privacy deterrents ---------- */
+/* Scoped to this page only via its own unique elements
+   ([data-credentials-grid], #credential-lightbox) - never applied
+   site-wide. Soft deterrents only: right-click/drag/long-press save
+   paths are blocked, but this cannot stop screenshots, screen
+   recording or dev tools. */
+
+[data-credentials-grid] img,
+#credential-lightbox .lightbox__frame img {
+  -webkit-touch-callout: none;
+}
+
+.privacy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%) translateY(16px);
+  max-width: min(92vw, 420px);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface-ink);
+  color: var(--text-on-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-hover);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+.privacy-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-toast {
+    transition: opacity 1ms linear;
+  }
 }
 
 .lightbox {

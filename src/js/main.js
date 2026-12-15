@@ -398,6 +398,36 @@
       if (e.key === "ArrowLeft") showCredential(credIndex - 1);
       if (e.key === "ArrowRight") showCredential(credIndex + 1);
     });
+
+    // Soft privacy deterrents, this page only: block the obvious
+    // right-click/drag "save image" paths and show a notice. This
+    // cannot stop screenshots, screen recording or browser dev tools.
+    var privacyToast = document.createElement("div");
+    privacyToast.className = "privacy-toast";
+    privacyToast.setAttribute("role", "status");
+    privacyToast.setAttribute("aria-live", "polite");
+    privacyToast.textContent = "Privacy Notice: These credentials are protected and cannot be copied or saved.";
+    document.body.appendChild(privacyToast);
+
+    var privacyToastTimer = null;
+    var showPrivacyToast = function () {
+      privacyToast.classList.add("is-visible");
+      clearTimeout(privacyToastTimer);
+      privacyToastTimer = setTimeout(function () {
+        privacyToast.classList.remove("is-visible");
+      }, 3000);
+    };
+
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      showPrivacyToast();
+    });
+    document.addEventListener("dragstart", function (e) {
+      if (e.target.tagName === "IMG") {
+        e.preventDefault();
+        showPrivacyToast();
+      }
+    });
   }
 
   var productLightbox = document.getElementById("product-lightbox");
