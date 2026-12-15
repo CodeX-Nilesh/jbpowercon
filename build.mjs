@@ -243,4 +243,25 @@ writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 const robots = `User-agent: *\nAllow: /\nDisallow: /styleguide.html\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 writeFileSync(join(DIST, 'robots.txt'), robots);
 
+// llms.txt — plain-language site summary for LLM crawlers (llmstxt.org convention)
+const pageLabels = {
+  '/': 'Home',
+  '/products/': 'Products — full range overview',
+  '/about/': 'About — company background, mission, vision',
+  '/services/': 'Services — manufacturing and in-house quality testing',
+  '/team/': 'Team — leadership and management structure',
+  '/credentials/': 'Credentials — ISO certificates and licenses',
+  '/contact/': 'Contact — enquiry form, phone and WhatsApp',
+};
+const productLinks = (data.products?.items || [])
+  .map((p) => `- [${p.shortName}](${siteUrl}/products/${p.slug}/): ${p.summary}`)
+  .join('\n');
+const pageLinks = urls
+  .map((u) => u.replace(siteUrl, '') || '/')
+  .filter((path) => pageLabels[path])
+  .map((path) => `- [${pageLabels[path]}](${siteUrl}${path === '/' ? '/' : path})`)
+  .join('\n');
+const llmsTxt = `# ${site.SITE_NAME}\n\n> ${data.company?.about?.summary || ''}\n\n## Pages\n\n${pageLinks}\n\n## Products\n\n${productLinks}\n`;
+writeFileSync(join(DIST, 'llms.txt'), llmsTxt);
+
 console.log(`Built ${builtPages.length} pages to /dist`);
