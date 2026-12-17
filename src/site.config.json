@@ -18,10 +18,5 @@
     { "name": "Mr. Yash Jain", "role": "General Manager", "phone": "6264400688", "whatsapp": "916264400688" }
   ],
   "EMAIL": "jbpowercon@gmail.com",
-  "GOOGLE_MAPS_URL": "https://www.google.com/maps/dir/?api=1&destination=JB+Powercon+Pvt+Ltd&destination_place_id=0x39f883004ec553cf:0xb09ff4c970944d2d",
-  "SOCIAL": {
-    "facebook": "https://facebook.com",
-    "instagram": "https://instagram.com",
-    "youtube": "https://youtube.com"
-  }
+  "GOOGLE_MAPS_URL": "https://www.google.com/maps/dir/?api=1&destination=JB+Powercon+Pvt+Ltd&destination_place_id=0x39f883004ec553cf:0xb09ff4c970944d2d"
 }

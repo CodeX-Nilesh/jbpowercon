@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { minify } from 'terser';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -179,6 +180,7 @@ const pageFiles = walk(PAGES)
   .filter((f) => extname(f) === '.html')
   .filter((f) => !HIDDEN_PAGES.includes(relative(PAGES, f)));
 const builtPages = [];
+const sourceFileByOutRel = new Map();
 
 for (const file of pageFiles) {
   const relPath = relative(PAGES, file);
@@ -192,6 +194,22 @@ for (const file of pageFiles) {
   mkdirSync(dirname(outFull), { recursive: true });
   writeFileSync(outFull, html);
   builtPages.push(outRel);
+  sourceFileByOutRel.set(outRel, file);
+}
+
+// Last-modified date for sitemap <lastmod>: the source page's last git commit
+// date, not a blanket build-time stamp. Falls back to null (omit the tag) for
+// an uncommitted file so we never assert a date we can't back up.
+function lastCommitDate(file) {
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%aI', '--', file], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }).trim();
+    return iso ? iso.slice(0, 10) : null;
+  } catch {
+    return null;
+  }
 }
 
 // static assets
@@ -234,9 +252,13 @@ const urlFor = (outRel) => {
   return `${siteUrl}/${posix.replace(/index\.html$/, '')}`;
 };
 
-const urls = builtPages.map(urlFor).filter(Boolean).sort();
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-  .map((u) => `  <url><loc>${u}</loc></url>`)
+const urlEntries = builtPages
+  .map((outRel) => ({ loc: urlFor(outRel), lastmod: lastCommitDate(sourceFileByOutRel.get(outRel)) }))
+  .filter((entry) => entry.loc)
+  .sort((a, b) => a.loc.localeCompare(b.loc));
+const urls = urlEntries.map((e) => e.loc);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries
+  .map((e) => `  <url><loc>${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`)
   .join('\n')}\n</urlset>\n`;
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 
