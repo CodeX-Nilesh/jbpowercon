@@ -237,6 +237,9 @@ for (const file of readdirSync(join(SRC, 'js'))) {
 }
 copyDir(join(SRC, 'fonts'), join(DIST, 'fonts'));
 copyDir(join(SRC, 'images'), join(DIST, 'images'));
+// Files that must be served flat at the site root (search-engine
+// ownership-verification files, etc.) — dropped straight into dist/.
+copyDir(join(SRC, 'static'), DIST);
 
 // privacy dialog partial is fetched client-side on demand, not inlined
 mkdirSync(join(DIST, 'partials'), { recursive: true });
